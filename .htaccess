@@ -1,0 +1,24 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Block access to sensitive directories
+    RedirectMatch 403 ^/config/.*$
+    RedirectMatch 403 ^/includes/.*$
+    RedirectMatch 403 ^/database/.*$
+    
+    # Disable directory browsing
+    Options -Indexes
+    
+    # Protect sensitive files
+    <FilesMatch "\.(sql|log|htaccess|htpasswd|ini|phps|fla|psd|log|sh)$">
+        Order Allow,Deny
+        Deny from all
+    </FilesMatch>
+    
+    # Enable CORS for API endpoints
+    <FilesMatch "\.(php)$">
+        Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+        Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-API-Key"
+    </FilesMatch>
+</IfModule>
